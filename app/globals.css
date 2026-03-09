@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --border: #1E1E1E;
+  --green: #00E87A;
+  --gold: #C9A84C;
+  --white: #F5F5F5;
+  --muted: #888888;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+}
+
+/* Dot grid texture - blueprint / circuit board feel */
+.dot-grid {
+  background-image: radial-gradient(
+    circle at center,
+    var(--border) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+
+/* Selection */
+::selection {
+  background: var(--green);
+  color: var(--bg);
+}
