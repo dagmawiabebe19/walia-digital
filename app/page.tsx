@@ -229,8 +229,11 @@ export default function Home() {
                 description="A full-stack dating app with real-time chat, video calling, multilingual support across 16 languages, Stripe payments, and Google Play deployment."
                 stack={["Next.js", "Supabase", "Stripe", "Vercel", "PWA"]}
                 link="https://naladate.com"
-                linkLabel="naladate.com"
-                bgClass="bg-[#1A0A0F]"
+                linkLabel="Visit NalaDate"
+                bgClass="bg-[#0A1512]"
+                showPlaceholder
+                placeholderTitle="NalaDate"
+                placeholderSubtitle="Dating App"
                 icon={
                   <svg
                     className="w-8 h-8 text-green/40"
@@ -247,8 +250,11 @@ export default function Home() {
                 description="A premium Ethiopian restaurant web app with bilingual EN/Amharic support, online ordering flow, animated menu, and full mobile-first design."
                 stack={["Next.js", "Framer Motion", "Tailwind", "Vercel"]}
                 link="https://selamkitchen.vercel.app"
-                linkLabel="selamkitchen.vercel.app"
-                bgClass="bg-[#1A1000]"
+                linkLabel="View Demo"
+                bgClass="bg-[#0A1512]"
+                showPlaceholder
+                placeholderTitle="Selam Kitchen"
+                placeholderSubtitle="Ethiopian Restaurant"
                 icon={
                   <svg
                     className="w-8 h-8 text-gold/40"
@@ -269,7 +275,8 @@ export default function Home() {
                 bgClass="bg-[#0A1512]"
                 badge="AI Product"
                 showPlaceholder
-                linkAsButton
+                placeholderTitle="Teret-Teret"
+                placeholderSubtitle="AI Bedtime Stories"
                 icon={
                   <svg
                     className="w-8 h-8 text-green/40"
@@ -531,7 +538,8 @@ function WorkCard({
   icon,
   badge,
   showPlaceholder,
-  linkAsButton,
+  placeholderTitle,
+  placeholderSubtitle,
 }: {
   tag: string;
   title: string;
@@ -543,7 +551,8 @@ function WorkCard({
   icon: React.ReactNode;
   badge?: string;
   showPlaceholder?: boolean;
-  linkAsButton?: boolean;
+  placeholderTitle?: string;
+  placeholderSubtitle?: string;
 }) {
   return (
     <motion.article
@@ -569,8 +578,8 @@ function WorkCard({
             border: "1px solid rgba(0,232,122,0.2)",
           }}
         >
-          <span className="font-syne font-bold text-lg text-white">Teret-Teret</span>
-          <span className="font-epilogue text-sm text-muted">AI Bedtime Stories</span>
+          <span className="font-syne font-bold text-lg text-white">{placeholderTitle ?? title}</span>
+          <span className="font-epilogue text-sm text-muted">{placeholderSubtitle ?? ""}</span>
         </div>
       )}
       <p className="font-epilogue text-xs text-muted uppercase tracking-wider mb-2">
@@ -596,11 +605,7 @@ function WorkCard({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className={
-          linkAsButton
-            ? "inline-flex items-center px-4 py-2 rounded-sm bg-green/20 text-green font-epilogue text-sm font-medium hover:bg-green/30 transition-colors border border-green/40"
-            : "font-epilogue text-green text-sm font-medium hover:underline"
-        }
+        className="inline-flex items-center px-4 py-2 rounded-sm bg-green/20 text-green font-epilogue text-sm font-medium hover:bg-green/30 transition-colors border border-green/40"
       >
         {linkLabel} →
       </a>
