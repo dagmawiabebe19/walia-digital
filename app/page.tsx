@@ -222,7 +222,7 @@ export default function Home() {
                 WHAT WE&apos;VE BUILT
               </h2>
             </SectionFade>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <WorkCard
                 tag="DATING APP • iOS & ANDROID"
                 title="NalaDate"
@@ -256,6 +256,27 @@ export default function Home() {
                     viewBox="0 0 24 24"
                   >
                     <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />
+                  </svg>
+                }
+              />
+              <WorkCard
+                tag="AI PRODUCT • WEB APP"
+                title="Teret-Teret"
+                description="Teret-Teret is an AI-powered bedtime storytelling app inspired by Ethiopian traditions. Parents can generate magical children's stories in multiple languages, complete with cultural themes and positive lessons."
+                stack={["AI", "Next.js", "Vercel"]}
+                link="https://teret-teret.vercel.app"
+                linkLabel="Try Teret-Teret"
+                bgClass="bg-[#0A1512]"
+                badge="AI Product"
+                showPlaceholder
+                linkAsButton
+                icon={
+                  <svg
+                    className="w-8 h-8 text-green/40"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
                   </svg>
                 }
               />
@@ -508,6 +529,9 @@ function WorkCard({
   linkLabel,
   bgClass,
   icon,
+  badge,
+  showPlaceholder,
+  linkAsButton,
 }: {
   tag: string;
   title: string;
@@ -517,6 +541,9 @@ function WorkCard({
   linkLabel: string;
   bgClass: string;
   icon: React.ReactNode;
+  badge?: string;
+  showPlaceholder?: boolean;
+  linkAsButton?: boolean;
 }) {
   return (
     <motion.article
@@ -526,7 +553,26 @@ function WorkCard({
       whileHover={{ y: -4 }}
       className={`relative rounded-xl border border-border overflow-hidden p-6 sm:p-8 transition-shadow hover:shadow-[0_0_40px_rgba(0,232,122,0.15)] hover:border-green/50 ${bgClass}`}
     >
-      <div className="absolute top-4 right-4 opacity-60">{icon}</div>
+      <div className="absolute top-4 right-4 opacity-60 flex items-center gap-2">
+        {badge && (
+          <span className="px-2 py-0.5 rounded text-[10px] font-syne font-bold uppercase tracking-wider bg-green/20 text-green border border-green/40">
+            {badge}
+          </span>
+        )}
+        {icon}
+      </div>
+      {showPlaceholder && (
+        <div
+          className="mb-4 rounded-lg overflow-hidden min-h-[100px] flex flex-col items-center justify-center text-center"
+          style={{
+            background: "linear-gradient(135deg, rgba(0,232,122,0.15) 0%, rgba(201,168,76,0.08) 100%)",
+            border: "1px solid rgba(0,232,122,0.2)",
+          }}
+        >
+          <span className="font-syne font-bold text-lg text-white">Teret-Teret</span>
+          <span className="font-epilogue text-sm text-muted">AI Bedtime Stories</span>
+        </div>
+      )}
       <p className="font-epilogue text-xs text-muted uppercase tracking-wider mb-2">
         {tag}
       </p>
@@ -550,7 +596,11 @@ function WorkCard({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-epilogue text-green text-sm font-medium hover:underline"
+        className={
+          linkAsButton
+            ? "inline-flex items-center px-4 py-2 rounded-sm bg-green/20 text-green font-epilogue text-sm font-medium hover:bg-green/30 transition-colors border border-green/40"
+            : "font-epilogue text-green text-sm font-medium hover:underline"
+        }
       >
         {linkLabel} →
       </a>
